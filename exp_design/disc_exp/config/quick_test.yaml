@@ -1,0 +1,29 @@
+# Quick test configuration for discrete experiments
+# Tests discrete algorithms on knapsack and MNK landscape with boolean type
+
+name: "Discrete Problem Quick Test"
+description: "Quick test of discrete algorithms on knapsack and MNK landscape (bool only)"
+
+base:
+  problem_name: ["MOKnapsack", "MNKLandscape"]
+  n_var: 50
+  n_obj: [2, 3]
+  pop_size: 50
+  n_gen: 100
+  n_runs: 3
+  n_warmup: 1
+  run_mode: "log"
+  seed: 42
+  device: "cpu"
+  data_type: "bool"
+  output_dir: "data/disc_exp/results"
+
+variants:
+  - name: "discrete_nsga3"
+    algorithm: "discrete_nsga3"
+
+  - name: "discrete_hype"
+    algorithm: "discrete_hype"
+
+  - name: "discrete_moead"
+    algorithm: "discrete_moead"

@@ -1,0 +1,63 @@
+# 非支配排序算法对比实验配置
+# 对比不同算法在目标数和种群规模变化时的运行耗时
+
+name: "NDSort Comparison"
+description: "对比非支配排序算法在不同目标数和种群规模下的性能"
+
+# 基础配置
+base:
+  n_runs: 50        # 正式运行次数
+  n_warmup: 2       # 预热次数
+  seed: 42
+
+# 矩阵展开：目标数和种群规模的组合
+matrix:
+  n_obj: [3, 6, 9]  # 目标数
+  pop_size: [50, 100, 200, 400, 800, 1600]  # 种群规模
+
+# 变体：不同算法
+variants:
+  # CPU 算法 (纯 CPU 运行)
+  - algorithm: "pymoo"
+    device: "cpu"
+  
+  # GPU/CPU 双端算法 (CPU 端)
+  - algorithm: "platemo"
+    device: "cpu"
+  
+  - algorithm: "ens_ss"
+    device: "cpu"
+  
+  - algorithm: "t_ens"
+    device: "cpu"
+  
+  - algorithm: "evox"
+    device: "cpu"
+  
+  # GPU/CPU 双端算法 (GPU 端)
+  - algorithm: "platemo"
+    device: "cuda"
+  
+  - algorithm: "ens_ss"
+    device: "cuda"
+  
+  - algorithm: "t_ens"
+    device: "cuda"
+  
+  - algorithm: "evox"
+    device: "cuda"
+  
+  # CUDA 专用算法
+  - algorithm: "cuda_bisplit"
+    device: "cuda"
+  
+  - algorithm: "cuda_tilewise"
+    device: "cuda"
+
+# 覆盖规则（可选）
+# overrides:
+  # 示例：对于小规模问题，减少运行次数
+  # - where:
+  #     pop_size: 50
+  #   set:
+  #     n_runs: 100

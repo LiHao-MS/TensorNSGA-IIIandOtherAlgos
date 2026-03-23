@@ -1,0 +1,46 @@
+# 算法对比实验 - MAF1/MAF2 (M=2) + ZDT1/2/3 (M=2)
+# ====================================================
+# MAF1/MAF2: 固定为 2 目标，维度根据问题要求设置
+# ZDT1/2/3: 固定为 2 目标（ZDT 系列是双目标问题）
+
+name: "MAF and ZDT Comparison (M=2)"
+description: "对比 MAF1/MAF2 和 ZDT 系列在双目标下的性能"
+
+# 基础配置
+base:
+  problem_name: ["ZDT1", "ZDT2", "ZDT3"]
+  n_var: [500]  # 默认值，会被 overrides 覆盖
+  n_obj: [2]      # 所有问题都使用 2 目标
+  pop_size: [50, 100, 200, 400, 800, 1600, 3200, 6400, 12800]
+  n_gen: 100
+  n_runs: 1
+  n_warmup: 1
+  run_mode: "log"
+  seed: 42
+  device: "cpu"
+
+# 变体配置
+variants:
+  - name: "nsga3"
+    algorithm: "nsga3"
+    device: "cpu"
+
+  - name: "pymoo_nsga3"
+    algorithm: "pymoo_nsga3"
+    device: "cpu"
+
+  - name: "tensor_nsga3_full"
+    algorithm: "tensor_nsga3_full"
+    device: "cpu"
+
+  - name: "tensor_nsga3"
+    algorithm: "tensor_nsga3"
+    device: "cuda"
+
+  - name: "nsga3"
+    algorithm: "nsga3"
+    device: "cuda"
+
+  - name: "tensor_nsga3_full"
+    algorithm: "tensor_nsga3_full"
+    device: "cuda"
