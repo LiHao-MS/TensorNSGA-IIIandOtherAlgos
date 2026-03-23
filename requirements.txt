@@ -1,0 +1,11 @@
+# Core dependencies
+torch>=2.0.0
+evox>=1.0.0
+numpy>=1.20.0
+
+# For metrics and visualization
+matplotlib>=3.5.0
+
+# Optional: for faster non-dominated sorting (GPU)
+# Install separately following CUDA extension instructions
+# ndsort-tilewise
